@@ -15,6 +15,13 @@
       "when": 1796267987008,
       "tag": "0001_tense_scarlet_spider",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796287860468,
+      "tag": "0002_redundant_shriek",
+      "breakpoints": true
     }
   ]
 }

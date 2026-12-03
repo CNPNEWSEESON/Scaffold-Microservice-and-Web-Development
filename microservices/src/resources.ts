@@ -5,3 +5,4 @@ import { resources } from "./db/schema";
 export function listResources() {
   return db.select().from(resources).orderBy(asc(resources.code)).all();
 }
+

@@ -1,5 +1,7 @@
 import { Elysia, t } from "elysia";
 import { getCatalogProducts } from "./catalog";
+import { db } from "./db/client";
+import { productsRoutes } from "./products";
 
 const CatalogProductSchema = t.Object({
   id: t.String(),
@@ -50,4 +52,8 @@ export const app = new Elysia()
       query: t.Object({ available: t.Optional(t.String()) }),
       response: { 200: CatalogListSchema, 422: CatalogValidationErrorSchema,},
     },
-  );
+  )
+
+  .use(productsRoutes(db));
+
+
