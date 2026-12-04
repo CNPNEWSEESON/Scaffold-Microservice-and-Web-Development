@@ -1,0 +1,7 @@
+[
+  { "id": "notebook", "name": "สมุดบันทึก", "unitPriceSatang": 12900 },
+  { "id": "pen", "name": "ปากกาสีน้ำเงิน", "unitPriceSatang": 2500 },
+  { "id": "paintbrush", "name": "พู่กัน", "unitPriceSatang": 3500 },
+  { "id": "ruler", "name": "ไม้บรรทัด", "unitPriceSatang": 1500 },
+  { "id": "book", "name": "หนังสือ", "unitPriceSatang": 4000 }
+]
