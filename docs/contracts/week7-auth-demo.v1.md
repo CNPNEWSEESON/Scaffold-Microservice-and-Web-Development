@@ -2,7 +2,7 @@
 
 Status: PROPOSED — local teaching fixture only
 
-## Endpoint: GET /api/v1/week7/demo/resources
+## Endpoint: GET /api/v1/week7/demo/products
 
 | Cookie / session | ผู้ใช้ / role | Status ที่คาด | Response body ที่คาด | ข้อมูลที่ห้ามคืน |
 | --- | --- | --- | --- | --- |

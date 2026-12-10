@@ -12,14 +12,14 @@ function call(path: string, sessionId?: string) {
 describe('week7 auth demo', () => {
   test('ไม่มี cookie และ session ไม่รู้จัก -> 401 UNAUTHENTICATED', async () => {
     for (const sessionId of [undefined, 'unknown']) {
-      const res = await call('/resources', sessionId);
+      const res = await call('/products', sessionId);
       expect(res.status).toBe(401);
       expect(await res.json()).toEqual({ error: { code: 'UNAUTHENTICATED' } });
     }
   });
 
   test('buyer ดูรายการสินค้าได้ -> 200', async () => {
-    const res = await call('/resources', 'week7-test-buyer');
+    const res = await call('/products', 'week7-test-buyer');
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({
       data: [
