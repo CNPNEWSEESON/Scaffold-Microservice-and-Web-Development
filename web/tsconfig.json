@@ -1,5 +1,4 @@
 {
-  "extends": "$app/tsconfig",
   "compilerOptions": {
     "allowJs": true,
     "checkJs": true,
@@ -10,7 +9,12 @@
     "sourceMap": true,
     "strict": true,
     "moduleResolution": "bundler",
-    "verbatimModuleSyntax": true
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "baseUrl": ".",
+    "paths": {
+      "#lib/*": ["./src/lib/*"]
+    }
   },
   "include": ["src", "test", "e2e", "*"],
   "exclude": ["src/service-worker", "node_modules", ".svelte-kit", "build", "test-results", "playwright-report"]

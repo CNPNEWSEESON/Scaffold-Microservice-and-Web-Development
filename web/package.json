@@ -14,6 +14,10 @@
     "test:e2e:install": "playwright install chromium",
     "check": "bun run lint && bun run typecheck && bun run test"
   },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  },
   "dependencies": {
     "@sveltejs/adapter-auto": "8.0.0",
     "@sveltejs/kit": "3.0.1",

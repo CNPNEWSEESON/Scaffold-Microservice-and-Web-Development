@@ -1,45 +1,54 @@
-import { describe, expect, test } from 'bun:test';
+import { expect, test } from 'bun:test';
 import { authDemoRoutes } from '../src/auth';
 
-const base = 'http://localhost/api/v1/week7/demo';
-
-function call(path: string, sessionId?: string) {
-  const headers: Record<string, string> = {};
-  if (sessionId) headers.Cookie = `demo_session=${sessionId}`;
-  return authDemoRoutes.handle(new Request(`${base}${path}`, { headers }));
+function request(path: string, cookie?: string) {
+  const headers = cookie ? { cookie } : {};
+  return authDemoRoutes.handle(
+    new Request('http://localhost' + path, { headers })
+  );
 }
 
-describe('week7 auth demo', () => {
-  test('ไม่มี cookie และ session ไม่รู้จัก -> 401 UNAUTHENTICATED', async () => {
-    for (const sessionId of [undefined, 'unknown']) {
-      const res = await call('/products', sessionId);
-      expect(res.status).toBe(401);
-      expect(await res.json()).toEqual({ error: { code: 'UNAUTHENTICATED' } });
-    }
+test('rejects a request without a session', async () => {
+  const response = await request('/api/v1/week7/demo/products');
+  expect(response.status).toBe(401);
+  expect(await response.json()).toEqual({
+    error: { code: 'UNAUTHENTICATED' }
   });
+});
 
-  test('buyer ดูรายการสินค้าได้ -> 200', async () => {
-    const res = await call('/products', 'week7-test-buyer');
-    expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({
-      data: [
-        { id: 'res-201', code: 'ADP-USB-C-01', name: 'USB-C Adapter' },
-        { id: 'res-202', code: 'KBD-WL-02', name: 'Wireless Keyboard' },
-      ],
-    });
+test('rejects an unknown session', async () => {
+  const response = await request(
+    '/api/v1/week7/demo/products',
+    'demo_session=unknown'
+  );
+  expect(response.status).toBe(401);
+  expect(await response.json()).toEqual({
+    error: { code: 'UNAUTHENTICATED' }
   });
+});
 
-  test('buyer ดู admin audit -> 403 FORBIDDEN และไม่มีข้อมูล audit', async () => {
-    const res = await call('/admin/audit', 'week7-test-buyer');
-    const text = await res.text();
-    expect(res.status).toBe(403);
-    expect(JSON.parse(text)).toEqual({ error: { code: 'FORBIDDEN' } });
-    expect(text).not.toContain('allowed');
+test('allows buyer products but denies admin audit', async () => {
+  const cookie = 'demo_session=week7-test-buyer';
+  const products = await request('/api/v1/week7/demo/products', cookie);
+  const audit = await request('/api/v1/week7/demo/admin/audit', cookie);
+  expect(products.status).toBe(200);
+  expect(await products.json()).toEqual({
+    data: [
+      { id: 'res-201', code: 'ADP-USB-C-01', name: 'USB-C Adapter' },
+      { id: 'res-202', code: 'KBD-WL-02', name: 'Wireless Keyboard' }
+    ]
   });
+  expect(audit.status).toBe(403);
+  expect(await audit.json()).toEqual({
+    error: { code: 'FORBIDDEN' }
+  });
+});
 
-  test('admin ดู admin audit -> 200 allowed: true', async () => {
-    const res = await call('/admin/audit', 'week7-test-admin');
-    expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ data: { allowed: true } });
-  });
+test('allows the seeded admin session to access admin audit', async () => {
+  const response = await request(
+    '/api/v1/week7/demo/admin/audit',
+    'demo_session=week7-test-admin'
+  );
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual({ data: { allowed: true } });
 });

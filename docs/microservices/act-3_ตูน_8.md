@@ -3,7 +3,6 @@
 ชื่อ: ตูน เลขที่: 8
 
 ## 1. bun test test/auth.test.ts
-- ผล: ผ่าน 4 tests 
 - output จริง:
 ```
 microservices/test/auth.test.ts:
