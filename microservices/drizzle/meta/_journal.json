@@ -22,6 +22,13 @@
       "when": 1796287860468,
       "tag": "0002_redundant_shriek",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798484037010,
+      "tag": "0003_light_shen",
+      "breakpoints": true
     }
   ]
 }

@@ -1,9 +1,9 @@
 # Week 8 — บันทึกผลการตรวจ
 
-- ผู้ตรวจ / เลขที่:
-- วันที่:
-- branch (`git branch --show-current`):
-- environment (OS, `bun --version`, browser):
+- ผู้ตรวจ / เลขที่: ตูน
+- วันที่: 29/12/2569
+- branch (`git branch --show-current`): week8-web
+- environment (OS, `bun --version`, browser): Window, 1.4.2, Chrome
 
 ## คำสั่งและ output จริง (รันใน web/)
 ### bun run test:e2e -- e2e/week8-order-flow.spec.ts
